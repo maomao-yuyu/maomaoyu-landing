@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maomaoyu — 中小商家 AI Skill 超市</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Design Tokens (Pixelmatters-inspired) ─────────────────────── */
+    :root {
+      --px-white:     #ffffff;
+      --px-white-80:  rgba(255,255,255,0.80);
+      --px-white-64:  rgba(255,255,255,0.64);
+      --px-white-56:  rgba(255,255,255,0.56);
+      --px-white-48:  rgba(255,255,255,0.48);
+      --px-white-32:  rgba(255,255,255,0.32);
+      --px-white-24:  rgba(255,255,255,0.24);
+      --px-white-16:  rgba(255,255,255,0.16);
+      --px-white-12:  rgba(255,255,255,0.12);
+      --px-white-8:   rgba(255,255,255,0.08);
+      --px-white-4:   rgba(255,255,255,0.04);
+      --px-bg:        #0e0f11;
+      --px-bg-surface:#161718;
+      --px-border:    #2a2b2d;
+      --cta:          #ff6333;
+      --cta-hover:    #ff4d1a;
+      --accent-lime:  #b0f677;
+      --accent-purple:#7c6fff;
+      --accent-blue:  #4f9eff;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --font-mono:    ui-monospace, 'SF Mono', monospace;
+      --radius-card:  16px;
+      --radius-pill:  9999px;
+    }
+
+    /* ─── Reset ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--px-bg);
+      color: var(--px-white-80);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Layout ─────────────────────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+
+    /* ─── Eyebrow Tag ────────────────────────────────────────────────── */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--px-white-8);
+      border: 1px solid var(--px-white-16);
+      border-radius: var(--radius-pill);
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--px-white-48);
+      margin-bottom: 20px;
+    }
+    .eyebrow .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-lime);
+      box-shadow: 0 0 6px var(--accent-lime);
+    }
+
+    /* ─── Buttons ────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease-in-out;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--cta);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--cta-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--px-white-80);
+      border: 1px solid var(--px-white-32);
+    }
+    .btn-ghost:hover { border-color: var(--px-white-64); background: var(--px-white-8); }
+    .btn-sm { padding: 8px 18px; font-size: 13px; }
+
+    /* ─── Gradient glow decorator ────────────────────────────────────── */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════════════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      backdrop-filter: blur(18px);
+      background: rgba(14,15,17,0.72);
+      border-bottom: 1px solid var(--px-white-8);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--cta);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-logo-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--px-white);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--px-white-64);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--px-white); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+      background: rgba(176,246,119,0.1);
+      border: 1px solid rgba(176,246,119,0.24);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 100px;
+      text-align: center;
+    }
+    .hero .glow-orb-1 {
+      width: 600px; height: 600px;
+      background: rgba(255,99,51,0.12);
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .hero .glow-orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(124,111,255,0.1);
+      bottom: 0; left: -100px;
+    }
+    .hero .glow-orb-3 {
+      width: 400px; height: 400px;
+      background: rgba(79,158,255,0.08);
+      bottom: 0; right: -100px;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--px-white);
+      margin-bottom: 24px;
+    }
+    .hero-headline .line-accent { color: var(--cta); }
+    .hero-headline .line-muted {
+      font-style: normal;
+      font-weight: 300;
+      color: var(--px-white-48);
+    }
+    .hero-sub {
+      max-width: 560px;
+      margin: 0 auto 40px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--px-white-56);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-scroll-hint {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--px-white-32);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--px-white-24), transparent);
+      margin: 0 auto;
+    }
+
+    /* ─── Trusted By strip ───────────────────────────────────────────── */
+    .trusted-strip {
+      border-top: 1px solid var(--px-white-8);
+      border-bottom: 1px solid var(--px-white-8);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+    .trusted-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .trusted-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--px-white-32);
+      white-space: nowrap;
+      padding: 0 48px 0 0;
+      flex-shrink: 0;
+    }
+    .trusted-logos {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex: 1;
+    }
+    .trusted-logo-item {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--px-white-24);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+    }
+    .trusted-logo-item:hover { color: var(--px-white-48); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       STATS
+    ═══════════════════════════════════════════════════════════════════ */
+    .stats-section {
+      padding: 80px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--px-white-8);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .stat-item {
+      background: var(--px-bg);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+    }
+    .stat-item:hover { background: var(--px-white-4); }
+    .stat-number {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--px-white);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .stat-number span { color: var(--cta); }
+    .stat-label {
+      font-size: 14px;
+      color: var(--px-white-48);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SKILLS CATEGORIES
+    ═══════════════════════════════════════════════════════════════════ */
+    .section {
+      padding: 100px 0;
+    }
+    .section-header {
+      margin-bottom: 56px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--px-white);
+      margin-bottom: 16px;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--cta);
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--px-white-48);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .category-card {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .category-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--card-glow, transparent) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .category-card:hover {
+      border-color: var(--px-white-16);
+      transform: translateY(-2px);
+    }
+    .category-card:hover::before { opacity: 1; }
+    .category-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .category-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--px-white);
+      margin-bottom: 6px;
+    }
+    .category-desc {
+      font-size: 13px;
+      color: var(--px-white-48);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .category-count {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--px-white-32);
+      letter-spacing: 0.04em;
+    }
+    .category-count strong {
+      color: var(--px-white-64);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       FEATURED SKILLS
+    ═══════════════════════════════════════════════════════════════════ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .skill-card:hover {
+      border-color: var(--px-white-16);
+      background: #1a1b1d;
+    }
+    .skill-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .skill-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .skill-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+    }
+    .badge-hot {
+      background: rgba(255,99,51,0.12);
+      color: var(--cta);
+      border: 1px solid rgba(255,99,51,0.24);
+    }
+    .badge-new {
+      background: rgba(176,246,119,0.1);
+      color: var(--accent-lime);
+      border: 1px solid rgba(176,246,119,0.2);
+    }
+    .badge-popular {
+      background: rgba(79,158,255,0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(79,158,255,0.2);
+    }
+    .skill-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--px-white);
+      margin-bottom: 8px;
+    }
+    .skill-desc {
+      font-size: 13px;
+      color: var(--px-white-48);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .skill-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .skill-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .author-avatar {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .author-name {
+      font-size: 12px;
+      color: var(--px-white-48);
+    }
+    .skill-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--px-white-80);
+    }
+    .skill-price .period {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--px-white-32);
+    }
+    .skill-installs {
+      font-size: 11px;
+      color: var(--px-white-32);
+      margin-top: 12px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════════════════════════════════ */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--px-white-8);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .how-step {
+      background: var(--px-bg);
+      padding: 48px 40px;
+      position: relative;
+    }
+    .how-step:hover { background: var(--px-white-4); }
+    .how-number {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 80px;
+      line-height: 1;
+      color: var(--px-white-8);
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+    }
+    .how-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .how-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--px-white);
+      margin-bottom: 12px;
+    }
+    .how-desc {
+      font-size: 15px;
+      color: var(--px-white-48);
+      line-height: 1.7;
+    }
+    .how-arrow {
+      font-size: 24px;
+      color: var(--cta);
+      margin-top: 24px;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       TEAM
+    ═══════════════════════════════════════════════════════════════════ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .team-card {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .team-card:hover {
+      border-color: var(--px-white-16);
+      transform: translateY(-2px);
+    }
+    .team-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+    }
+    .team-avatar-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cta), var(--accent-purple), var(--accent-blue), var(--cta));
+      z-index: -1;
+      opacity: 0.6;
+    }
+    .team-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--px-white);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-size: 12px;
+      color: var(--px-white-48);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .team-prev {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--px-white-32);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       EXPERTS
+    ═══════════════════════════════════════════════════════════════════ */
+    .experts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .expert-card {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      transition: all 0.2s ease;
+    }
+    .expert-card:hover {
+      border-color: var(--px-white-16);
+    }
+    .expert-avatar {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .expert-info { flex: 1; }
+    .expert-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--px-white);
+      margin-bottom: 4px;
+    }
+    .expert-title {
+      font-size: 13px;
+      color: var(--px-white-48);
+      margin-bottom: 12px;
+    }
+    .expert-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .expert-skill-tag {
+      background: var(--px-white-8);
+      border: 1px solid var(--px-white-12);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--px-white-48);
+    }
+    .expert-skills-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cta);
+      margin-top: 8px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════════════════════════════ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .testimonial-card {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      transition: all 0.2s ease;
+    }
+    .testimonial-card:hover { border-color: var(--px-white-16); }
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+      color: #f59e0b;
+      font-size: 14px;
+    }
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--px-white-64);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-text::before { content: '"'; color: var(--cta); font-size: 20px; line-height: 0.8; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .testimonial-author-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--px-white-80);
+    }
+    .testimonial-author-role {
+      font-size: 12px;
+      color: var(--px-white-32);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PRICING
+    ═══════════════════════════════════════════════════════════════════ */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .pricing-card {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--cta);
+      background: linear-gradient(135deg, rgba(255,99,51,0.06) 0%, var(--px-bg-surface) 60%);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cta);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: var(--radius-pill);
+    }
+    .pricing-tier {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--px-white-32);
+      margin-bottom: 12px;
+    }
+    .pricing-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--px-white);
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .pricing-price .currency {
+      font-size: 24px;
+      vertical-align: top;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .pricing-period {
+      font-size: 14px;
+      color: var(--px-white-32);
+      margin-bottom: 24px;
+    }
+    .pricing-desc {
+      font-size: 14px;
+      color: var(--px-white-48);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--px-white-64);
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--accent-lime);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .pricing-features .muted {
+      color: var(--px-white-32);
+    }
+    .pricing-features .muted::before { color: var(--px-white-16); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       CTA SECTION
+    ═══════════════════════════════════════════════════════════════════ */
+    .cta-section {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-section .glow-orb {
+      width: 700px; height: 400px;
+      background: rgba(255,99,51,0.1);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cta-card {
+      position: relative;
+      z-index: 1;
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-16);
+      border-radius: 24px;
+      padding: 80px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .cta-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--px-white);
+      margin-bottom: 20px;
+    }
+    .cta-sub {
+      font-size: 17px;
+      color: var(--px-white-48);
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════════════ */
+    .footer {
+      border-top: 1px solid var(--px-white-8);
+      padding: 60px 0 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--px-white-48);
+      line-height: 1.7;
+      max-width: 280px;
+      margin-top: 12px;
+    }
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--px-white-48);
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: var(--px-white-32);
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--px-white-64); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--px-white-8);
+      font-size: 13px;
+      color: var(--px-white-32);
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    /* ─── Divider ────────────────────────────────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--px-white-8), transparent);
+    }
+
+    /* ─── Highlight text ─────────────────────────────────────────────── */
+    .text-cta { color: var(--cta); }
+    .text-lime { color: var(--accent-lime); }
+    .text-muted { color: var(--px-white-48); }
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 32px; }
+
+    /* ─── Terminal/code snippet style ────────────────────────────────── */
+    .terminal-block {
+      background: #0a0b0c;
+      border: 1px solid var(--px-white-8);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--px-white-48);
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .terminal-block .prompt { color: var(--accent-lime); }
+    .terminal-block .cmd { color: var(--px-white-80); }
+    .terminal-block .output { color: var(--px-white-32); }
+
+    /* ─── Feature highlight strip ────────────────────────────────────── */
+    .feature-strip {
+      background: var(--px-bg-surface);
+      border: 1px solid var(--px-white-8);
+      border-radius: var(--radius-card);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin: 60px 0;
+    }
+    .feature-item {}
+    .feature-item-icon { font-size: 28px; margin-bottom: 12px; }
+    .feature-item-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--px-white);
+      margin-bottom: 6px;
+    }
+    .feature-item-desc {
+      font-size: 13px;
+      color: var(--px-white-48);
+      line-height: 1.6;
+    }
+
+    /* Animate on scroll placeholder */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">M</div>
+        <span class="nav-logo-text">maomaoyu</span>
+        <span class="nav-tag">Beta</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#skills">所有 Skills</a></li>
+        <li><a href="#how">使用方法</a></li>
+        <li><a href="#team">团队</a></li>
+        <li><a href="#experts">专家</a></li>
+        <li><a href="#pricing">定价</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-ghost btn-sm">登录</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">免费试用</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        现已开放 · 200+ Skill 上架
+      </div>
+      <h1 class="hero-headline">
+        <span class="line-accent">AI Agent Skills</span><br/>
+        <span>为中小商家</span><br/>
+        <span class="line-muted">量身定制</span>
+      </h1>
+      <p class="hero-sub">
+        一行命令，安装一个 Skill，让你的 AI 助手瞬间拥有设计、营销、运营、数据的专业能力。
+        不需要技术背景，人人可用。
+      </p>
+      <div class="hero-actions">
+        <a href="#skills" class="btn btn-primary">浏览 Skills 市场 →</a>
+        <a href="#how" class="btn btn-ghost">如何使用</a>
+      </div>
+      <div class="mt-8">
+        <div class="terminal-block">
+          <div><span class="prompt">$</span> <span class="cmd">npx skills add maomaoyu/seo-audit</span></div>
+          <div class="output">✓ Skill installed in 0.8s</div>
+          <div class="output">✓ Your AI agent can now audit SEO</div>
+          <div class="output">→ Try: "分析一下我的落地页 SEO"</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>向下滚动</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUSTED STRIP ═════════════════════════════════════════════════ -->
+<div class="trusted-strip">
+  <div class="container">
+    <div class="trusted-inner">
+      <span class="trusted-label">已被以下商家使用</span>
+      <div class="trusted-logos">
+        <span class="trusted-logo-item">小熊烘焙坊</span>
+        <span class="trusted-logo-item">橙意跨境</span>
+        <span class="trusted-logo-item">云端独立站</span>
+        <span class="trusted-logo-item">简栈科技</span>
+        <span class="trusted-logo-item">多彩印刷厂</span>
+        <span class="trusted-logo-item">星桥宠物店</span>
+        <span class="trusted-logo-item">极光家具</span>
+        <span class="trusted-logo-item">逸品服饰</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STATS ══════════════════════════════════════════════════════════ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">200<span>+</span></div>
+        <div class="stat-label">可用 Skills 数量</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1.2<span>k</span></div>
+        <div class="stat-label">活跃商家用户</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98<span>%</span></div>
+        <div class="stat-label">用户满意度</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24<span>h</span></div>
+        <div class="stat-label">极速客服响应</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ CATEGORIES ════════════════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header section-header-row">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Skills 分类</div>
+        <h2 class="section-title">找到你需要的<br/><em>专业能力</em></h2>
+        <p class="section-desc">覆盖商家日常经营的 8 大核心领域，每个 Skill 都经过专家打磨验证。</p>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm" style="flex-shrink:0">查看全部 →</a>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card" style="--card-glow: rgba(255,99,51,0.08)">
+        <div class="category-icon" style="background: rgba(255,99,51,0.12)">🎨</div>
+        <div class="category-name">设计 & UI</div>
+        <div class="category-desc">UI 审查、设计系统、视觉优化、品牌规范提取</div>
+        <div class="category-count"><strong>34</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(79,158,255,0.08)">
+        <div class="category-icon" style="background: rgba(79,158,255,0.12)">📈</div>
+        <div class="category-name">营销 & 增长</div>
+        <div class="category-desc">SEO 优化、内容策略、付费广告、社媒运营</div>
+        <div class="category-count"><strong>41</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(176,246,119,0.06)">
+        <div class="category-icon" style="background: rgba(176,246,119,0.1)">💻</div>
+        <div class="category-name">开发 & 技术</div>
+        <div class="category-desc">前端组件、接口对接、性能优化、代码规范</div>
+        <div class="category-count"><strong>28</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(124,111,255,0.08)">
+        <div class="category-icon" style="background: rgba(124,111,255,0.12)">🧠</div>
+        <div class="category-name">AI & 自动化</div>
+        <div class="category-desc">智能工作流、数据处理、AI 问答、自动化报表</div>
+        <div class="category-count"><strong>22</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(251,191,36,0.06)">
+        <div class="category-icon" style="background: rgba(251,191,36,0.1)">✍️</div>
+        <div class="category-name">文案 & 写作</div>
+        <div class="category-desc">商品描述、落地页文案、邮件序列、品牌故事</div>
+        <div class="category-count"><strong>26</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(52,211,153,0.06)">
+        <div class="category-icon" style="background: rgba(52,211,153,0.1)">📊</div>
+        <div class="category-name">数据 & 分析</div>
+        <div class="category-desc">指标看板、转化漏斗、用户行为分析、报告生成</div>
+        <div class="category-count"><strong>18</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(244,114,182,0.06)">
+        <div class="category-icon" style="background: rgba(244,114,182,0.1)">🛒</div>
+        <div class="category-name">电商 & 选品</div>
+        <div class="category-desc">商品标题优化、竞品分析、价格策略、库存预测</div>
+        <div class="category-count"><strong>19</strong> 个 Skills</div>
+      </div>
+
+      <div class="category-card" style="--card-glow: rgba(255,99,51,0.06)">
+        <div class="category-icon" style="background: rgba(255,159,67,0.12)">💼</div>
+        <div class="category-name">商业策略</div>
+        <div class="category-desc">GTM 规划、定价模型、竞争分析、融资文档</div>
+        <div class="category-count"><strong>17</strong> 个 Skills</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ FEATURED SKILLS ════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header section-header-row">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>精选 Skills</div>
+        <h2 class="section-title">热门 Skills<br/>本周<em>最受欢迎</em></h2>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm" style="flex-shrink:0">全部 Skills →</a>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- skill 1 -->
+      <div class="skill-card">
+        <div class="skill-card-top">
+          <div class="skill-icon" style="background:rgba(255,99,51,0.12)">🔍</div>
+          <span class="skill-badge badge-hot">热门</span>
+        </div>
+        <div class="skill-name">seo-audit</div>
+        <div class="skill-desc">全面审查你的网站/落地页 SEO 现状，输出关键字密度、结构化数据、Core Web Vitals 优化建议。</div>
+        <div class="skill-meta">
+          <div class="skill-author">
+            <div class="author-avatar" style="background:#ff6333;color:#fff">陈</div>
+            <span class="author-name">陈宇 · maomaoyu</span>
+          </div>
+          <div class="skill-price">¥29<span class="period">/月</span></div>
+        </div>
+        <div class="skill-installs">🔥 3,240 次安装</div>
+      </div>
+
+      <!-- skill 2 -->
+      <div class="skill-card">
+        <div class="skill-card-top">
+          <div class="skill-icon" style="background:rgba(176,246,119,0.1)">✨</div>
+          <span class="skill-badge badge-new">新上</span>
+        </div>
+        <div class="skill-name">polish-ui</div>
+        <div class="skill-desc">用 AI 对你的组件做最终视觉润色：间距收紧、字体层级清晰、边缘干净，达到发布标准。</div>
+        <div class="skill-meta">
+          <div class="skill-author">
+            <div class="author-avatar" style="background:#7c6fff;color:#fff">张</div>
+            <span class="author-name">张薇 · maomaoyu</span>
+          </div>
+          <div class="skill-price">¥19<span class="period">/月</span></div>
+        </div>
+        <div class="skill-installs">✦ 890 次安装</div>
+      </div>
+
+      <!-- skill 3 -->
+      <div class="skill-card">
+        <div class="skill-card-top">
+          <div class="skill-icon" style="background:rgba(79,158,255,0.1)">📝</div>
+          <span class="skill-badge badge-popular">人气</span>
+        </div>
+        <div class="skill-name">product-copywriter</div>
+        <div class="skill-desc">根据商品信息自动生成电商平台主图文案、详情页卖点、平台关键词，覆盖淘宝/京东/拼多多风格。</div>
+        <div class="skill-meta">
+          <div class="skill-author">
+            <div class="author-avatar" style="background:#4f9eff;color:#fff">刘</div>
+            <span class="author-name">刘佳 · maomaoyu</span>
+          </div>
+          <div class="skill-price">¥39<span class="period">/月</span></div>
+        </div>
+        <div class="skill-installs">📦 2,110 次安装</div>
+      </div>
+
+      <!-- skill 4 -->
+      <div class="skill-card">
+        <div class="skill-card-top">
+          <div class="skill-icon" style="background:rgba(52,211,153,0.1)">📊</div>
+          <span class="skill-badge badge-popular">人气</span>
+        </div>
+        <div class="skill-name">data-dashboard</div>
+        <div class="skill-desc">连接你的数据源，用自然语言生成可视化看板、周报摘要，并用中文直接解读趋势。</div>
+        <div class="skill-meta">
+          <div class="skill-author">
+            <div class="author-avatar" style="background:#34d399;color:#1a1a1a">王</div>
+            <span class="author-name">王磊 · maomaoyu</span>
+          </div>
+          <div class="skill-price">¥49<span class="period">/月</span></div>
+        </div>
+        <div class="skill-installs">📈 1,780 次安装</div>
+      </div>
+
+      <!-- skill 5 -->
+      <div class="skill-card">
+        <div class="skill-card-top">
+          <div class="skill-icon" style="background:rgba(251,191,36,0.1)">🛒</div>
+          <span class="skill-badge badge-hot">热门</span>
+        </div>
+        <div class="skill-name">competitor-scout</div>
+        <div class="skill-desc">输入竞品名称，AI 自动抓取其定价策略、产品矩阵、用户评价痛点，输出结构化竞品分析报告。</div>
+        <div class="skill-meta">
+          <div class="skill-author">
+            <div class="author-avatar" style="background:#fbbf24;color:#1a1a1a">林</div>
+            <span class="author-name">林晨 · maomaoyu</span>
+          </div>
+          <div class="skill-price">¥59<span class="period">/月</span></div>
+        </div>
+        <div class="skill-installs">🔥 2,560 次安装</div>
+      </div>
+
+      <!-- skill 6 -->
+      <div class="skill-card">
+        <div class="skill-card-top">
+          <div class="skill-icon" style="background:rgba(244,114,182,0.1)">📱</div>
+          <span class="skill-badge badge-new">新上</span>
+        </div>
+        <div class="skill-name">social-content</div>
+        <div class="skill-desc">基于你的商品/品牌，批量生成小红书种草笔记、抖音脚本、微信朋友圈文案，10 条/次。</div>
+        <div class="skill-meta">
+          <div class="skill-author">
+            <div class="author-avatar" style="background:#f472b6;color:#fff">刘</div>
+            <span class="author-name">刘佳 · maomaoyu</span>
+          </div>
+          <div class="skill-price">¥29<span class="period">/月</span></div>
+        </div>
+        <div class="skill-installs">✦ 1,340 次安装</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ HOW IT WORKS ════════════════════════════════════════════════════ -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="eyebrow" style="margin: 0 auto 20px"><span class="dot"></span>使用方法</div>
+      <h2 class="section-title">三步让 AI<br/><em>变成专家</em></h2>
+      <p class="section-desc" style="margin: 0 auto">无需技术背景，中小商家也能轻松上手。</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-number">01</div>
+        <span class="how-icon">🔎</span>
+        <div class="how-title">浏览并选择 Skill</div>
+        <div class="how-desc">在 maomaoyu 市场中，按分类或关键词搜索你需要的专业能力，查看详情和用户评价。</div>
+        <span class="how-arrow">→</span>
+      </div>
+      <div class="how-step">
+        <div class="how-number">02</div>
+        <span class="how-icon">⚡</span>
+        <div class="how-title">一行命令安装</div>
+        <div class="how-desc">复制安装命令，在 Cursor、Claude Code 或任何支持的 AI 工具中运行，1 秒完成。不需要复杂配置。</div>
+        <span class="how-arrow">→</span>
+      </div>
+      <div class="how-step">
+        <div class="how-number">03</div>
+        <span class="how-icon">🚀</span>
+        <div class="how-title">开始使用，立刻生效</div>
+        <div class="how-desc">用自然语言告诉 AI 你的需求，Skill 已经为它注入了领域知识，专业输出立刻呈现。</div>
+      </div>
+    </div>
+
+    <div class="feature-strip">
+      <div class="feature-item">
+        <div class="feature-item-icon">🔌</div>
+        <div class="feature-item-title">兼容主流 AI 工具</div>
+        <div class="feature-item-desc">支持 Cursor、Claude Code、Copilot、Windsurf、Cline、Codex 等所有主流 AI 助手。</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">🔒</div>
+        <div class="feature-item-title">数据安全，本地运行</div>
+        <div class="feature-item-desc">Skill 在你的本地环境运行，商业数据不经过第三方服务器，隐私有保障。</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-item-icon">♻️</div>
+        <div class="feature-item-title">持续更新，自动同步</div>
+        <div class="feature-item-desc">订阅后每次 AI 工具启动自动拉取最新版本，永远保持专家级知识最新状态。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ TEAM ═════════════════════════════════════════════════════════════ -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow"><span class="dot"></span>团队介绍</div>
+      <h2 class="section-title">做这件事的<br/><em>一群人</em></h2>
+      <p class="section-desc">来自阿里、字节、腾讯的老兵，专注为中小商家服务。</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #ff6333, #ff9f43)">
+          <div class="team-avatar-ring"></div>
+          林
+        </div>
+        <div class="team-name">林晨</div>
+        <div class="team-role">创始人 & CEO<br/>产品 · 战略</div>
+        <div class="team-prev">前 Alibaba · P8</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #7c6fff, #5345f5)">
+          <div class="team-avatar-ring"></div>
+          张
+        </div>
+        <div class="team-name">张薇</div>
+        <div class="team-role">Head of Skills<br/>设计 · 内容</div>
+        <div class="team-prev">前 ByteDance · 设计</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #4f9eff, #0ea5e9)">
+          <div class="team-avatar-ring"></div>
+          陈
+        </div>
+        <div class="team-name">陈宇</div>
+        <div class="team-role">技术负责人<br/>工程 · 架构</div>
+        <div class="team-prev">前 Tencent · T13</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #34d399, #10b981)">
+          <div class="team-avatar-ring"></div>
+          刘
+        </div>
+        <div class="team-name">刘佳</div>
+        <div class="team-role">营销总监<br/>增长 · 品牌</div>
+        <div class="team-prev">前小红书 · 品牌</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #f472b6, #ec4899)">
+          <div class="team-avatar-ring"></div>
+          王
+        </div>
+        <div class="team-name">王磊</div>
+        <div class="team-role">客户成功<br/>服务 · 运营</div>
+        <div class="team-prev">前京东 · 商家服务</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ EXPERT PARTNERS ═══════════════════════════════════════════════ -->
+<section class="section" id="experts">
+  <div class="container">
+    <div class="section-header section-header-row">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>合作专家</div>
+        <h2 class="section-title">这些<em>专家</em><br/>在这里卖 Skills</h2>
+        <p class="section-desc">来自各行业的实战专家，将多年经验打包为可复用的 AI Skills。</p>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm" style="flex-shrink:0">成为专家 →</a>
+    </div>
+
+    <div class="experts-grid">
+
+      <div class="expert-card">
+        <div class="expert-avatar" style="background: linear-gradient(135deg, #ff6333, #ff9f43); color:#fff">孟</div>
+        <div class="expert-info">
+          <div class="expert-name">孟天宇</div>
+          <div class="expert-title">独立站 SEO 专家 · 8 年跨境经验</div>
+          <div class="expert-skills">
+            <span class="expert-skill-tag">SEO</span>
+            <span class="expert-skill-tag">独立站</span>
+            <span class="expert-skill-tag">谷歌广告</span>
+            <span class="expert-skill-tag">内容营销</span>
+          </div>
+          <div class="expert-skills-count">已发布 12 个 Skills · 4,800+ 次安装</div>
+        </div>
+      </div>
+
+      <div class="expert-card">
+        <div class="expert-avatar" style="background: linear-gradient(135deg, #7c6fff, #5345f5); color:#fff">赵</div>
+        <div class="expert-info">
+          <div class="expert-name">赵晓蕾</div>
+          <div class="expert-title">品牌视觉顾问 · 前奥美创意总监</div>
+          <div class="expert-skills">
+            <span class="expert-skill-tag">品牌设计</span>
+            <span class="expert-skill-tag">VI 系统</span>
+            <span class="expert-skill-tag">视觉规范</span>
+            <span class="expert-skill-tag">设计评审</span>
+          </div>
+          <div class="expert-skills-count">已发布 8 个 Skills · 3,200+ 次安装</div>
+        </div>
+      </div>
+
+      <div class="expert-card">
+        <div class="expert-avatar" style="background: linear-gradient(135deg, #34d399, #10b981); color:#fff">黄</div>
+        <div class="expert-info">
+          <div class="expert-name">黄鑫</div>
+          <div class="expert-title">电商运营专家 · 百万级 GMV 操盘手</div>
+          <div class="expert-skills">
+            <span class="expert-skill-tag">选品策略</span>
+            <span class="expert-skill-tag">直播运营</span>
+            <span class="expert-skill-tag">活动策划</span>
+            <span class="expert-skill-tag">数据复盘</span>
+          </div>
+          <div class="expert-skills-count">已发布 15 个 Skills · 6,100+ 次安装</div>
+        </div>
+      </div>
+
+      <div class="expert-card">
+        <div class="expert-avatar" style="background: linear-gradient(135deg, #4f9eff, #0ea5e9); color:#fff">沈</div>
+        <div class="expert-info">
+          <div class="expert-name">沈欢</div>
+          <div class="expert-title">增长黑客 · 前美团用户增长负责人</div>
+          <div class="expert-skills">
+            <span class="expert-skill-tag">用户增长</span>
+            <span class="expert-skill-tag">A/B 测试</span>
+            <span class="expert-skill-tag">转化优化</span>
+            <span class="expert-skill-tag">留存策略</span>
+          </div>
+          <div class="expert-skills-count">已发布 9 个 Skills · 2,900+ 次安装</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ TESTIMONIALS ════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="eyebrow" style="margin: 0 auto 20px"><span class="dot"></span>用户评价</div>
+      <h2 class="section-title">商家们<em>怎么说</em></h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">装了 seo-audit 之后，AI 帮我把落地页的关键词密度、标题层级全部梳理了一遍，一周后百度排名直接上了首页第三位。</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: #ff6333">小</div>
+          <div>
+            <div class="testimonial-author-name">小熊烘焙坊 · 李梅</div>
+            <div class="testimonial-author-role">烘焙品牌主理人 · 杭州</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">product-copywriter 给我省了 70% 的文案时间，风格切换也很准确，拼多多和淘宝的调性完全不一样，AI 都能分清楚。</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: #7c6fff">橙</div>
+          <div>
+            <div class="testimonial-author-name">橙意跨境 · 陈强</div>
+            <div class="testimonial-author-role">跨境电商卖家 · 广州</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">data-dashboard 对我这种不会编程的老板来说太友好了，直接说"帮我看看上周哪些商品 ROI 最低"，答案就出来了。</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background: #34d399; color:#1a1a1a">极</div>
+          <div>
+            <div class="testimonial-author-name">极光家具 · 周宏</div>
+            <div class="testimonial-author-role">实木家具商家 · 佛山</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ PRICING ════════════════════════════════════════════════════════ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="eyebrow" style="margin: 0 auto 20px"><span class="dot"></span>订阅定价</div>
+      <h2 class="section-title">选择你的<em>计划</em></h2>
+      <p class="section-desc" style="margin: 0 auto">按月订阅，随时取消。所有计划均包含 7 天免费试用。</p>
+    </div>
+
+    <div class="pricing-grid" style="margin-top: 56px">
+
+      <div class="pricing-card">
+        <div class="pricing-tier">入门版</div>
+        <div class="pricing-price"><span class="currency">¥</span>99</div>
+        <div class="pricing-period">每月</div>
+        <div class="pricing-desc">适合刚起步的个人商家，包含最核心的日常运营 Skills。</div>
+        <ul class="pricing-features">
+          <li>访问 20 个精选 Skills</li>
+          <li>3 个 AI 工具并发安装</li>
+          <li>社区支持</li>
+          <li>月度 Skill 更新</li>
+          <li class="muted">高级专家 Skills</li>
+          <li class="muted">优先客服</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; justify-content:center">开始免费试用</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">最受欢迎</div>
+        <div class="pricing-tier">成长版</div>
+        <div class="pricing-price"><span class="currency">¥</span>299</div>
+        <div class="pricing-period">每月</div>
+        <div class="pricing-desc">适合成长期商家，解锁全部分类 Skills 和专家内容。</div>
+        <ul class="pricing-features">
+          <li>访问 100+ 个 Skills</li>
+          <li>10 个 AI 工具并发安装</li>
+          <li>专家 Skills 完整访问</li>
+          <li>每周 Skill 更新</li>
+          <li>工单优先客服（24h）</li>
+          <li class="muted">专属顾问服务</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%; justify-content:center">开始免费试用 →</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier">企业版</div>
+        <div class="pricing-price"><span class="currency">¥</span>899</div>
+        <div class="pricing-period">每月</div>
+        <div class="pricing-desc">适合多品牌运营团队，含团队管理和专属定制服务。</div>
+        <ul class="pricing-features">
+          <li>访问全部 200+ 个 Skills</li>
+          <li>不限安装数量</li>
+          <li>团队成员管理（≤10人）</li>
+          <li>实时 Skill 更新</li>
+          <li>专属客户成功经理</li>
+          <li>定制 Skill 开发支持</li>
+        </ul>
+        <a href="#" class="btn btn-ghost" style="width:100%; justify-content:center">联系销售</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ CTA SECTION ═══════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="glow-orb"></div>
+  <div class="container">
+    <div class="cta-card">
+      <div class="eyebrow" style="margin: 0 auto 24px">
+        <span class="dot"></span>
+        立即开始
+      </div>
+      <h2 class="cta-headline">让你的 AI<br/>真的<em>懂你的生意</em></h2>
+      <p class="cta-sub">7 天免费试用，随时取消。加入 1,200+ 正在使用 maomaoyu Skills 的商家。</p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap">
+        <a href="#pricing" class="btn btn-primary">免费试用 7 天 →</a>
+        <a href="#skills" class="btn btn-ghost">浏览 Skills 市场</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-mark">M</div>
+          <span class="nav-logo-text">maomaoyu</span>
+        </div>
+        <p>为中小商家提供最实用的 AI Agent Skills，让每个人都能用上专业级的 AI 能力。</p>
+        <div style="display:flex; gap:12px; margin-top:20px">
+          <a href="#" style="color:var(--px-white-32); font-size:18px; transition:color 0.15s" onmouseover="this.style.color='var(--px-white-64)'" onmouseout="this.style.color='var(--px-white-32)'">𝕏</a>
+          <a href="#" style="color:var(--px-white-32); font-size:18px; transition:color 0.15s" onmouseover="this.style.color='var(--px-white-64)'" onmouseout="this.style.color='var(--px-white-32)'">𝔾</a>
+          <a href="#" style="color:var(--px-white-32); font-size:14px; font-weight:600; transition:color 0.15s" onmouseover="this.style.color='var(--px-white-64)'" onmouseout="this.style.color='var(--px-white-32)'">微信公众号</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Skills</div>
+        <ul class="footer-links">
+          <li><a href="#">设计 & UI</a></li>
+          <li><a href="#">营销 & 增长</a></li>
+          <li><a href="#">开发 & 技术</a></li>
+          <li><a href="#">AI & 自动化</a></li>
+          <li><a href="#">文案 & 写作</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">产品</div>
+        <ul class="footer-links">
+          <li><a href="#">功能介绍</a></li>
+          <li><a href="#">定价方案</a></li>
+          <li><a href="#">更新日志</a></li>
+          <li><a href="#">路线图</a></li>
+          <li><a href="#">成为专家</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">支持</div>
+        <ul class="footer-links">
+          <li><a href="#">使用文档</a></li>
+          <li><a href="#">常见问题</a></li>
+          <li><a href="#">社区论坛</a></li>
+          <li><a href="#">联系我们</a></li>
+          <li><a href="#">商务合作</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 maomaoyu. 保留所有权利。沪 ICP 备 2024xxxxxx 号</span>
+      <div class="footer-bottom-links">
+        <a href="#">隐私政策</a>
+        <a href="#">服务条款</a>
+        <a href="#">Cookie 设置</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple scroll-based fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.category-card, .skill-card, .team-card, .expert-card, .testimonial-card, .how-step, .stat-item').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
